@@ -1,276 +1,553 @@
-<!-- 
-  Hello 😊.
-
-  This template is designed and developed by Nisar Hassan Naqvi
-  for anyone to use for free or customize the way they like.
-
-  Github Repo: https://github.com/nisarhassan12/portfolio-template/
-  My Website: https://nisar.dev
-
-  For business & inquires, contact me => syednisarhassan12@gmail.com
--->
-
-<!--
-  Follow the instructions written in comments to create your stunning portfolio
--->
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rui Min — Software Engineer</title>
+<meta name="description" content="Rui Min — software engineer, Auckland NZ. Eight years on telecom systems at Ericsson and Huawei, now building AI products end-to-end.">
+<style>
+  :root{
+    --ink:#0F2A43;
+    --ink-2:#17395A;
+    --paper:#ECEEE9;
+    --paper-card:#F7F8F4;
+    --line:#4E93A6;
+    --signal:#D97239;
+    --text:#16232E;
+    --text-soft:#4A5A66;
+    --on-ink:#DCE7EC;
+    --on-ink-soft:#8FB0C0;
+    --display: -apple-system, "Segoe UI Semibold", "Helvetica Neue", "Century Gothic", "Futura", Arial, sans-serif;
+    --body: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  }
 
-  <!-- Put your site title here -->
-  <title>
-    Mohammad | A AI Developer, Researcher based in Auckland, New Zealand.
-  </title>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
 
-  <meta name="description" content="Add small description of yourslef.">
-  <!-- Add some coding keywords below, Ex: (React, CSS etc) -->
-  <meta name="keywords" content="Put your name, skills and some coding keywords" />
-  <link rel="stylesheet" href="index.css" />
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    text-wrap:balance;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:3px;
+  }
+
+  /* ---------- title block ---------- */
+  .titlebar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+    padding:14px 28px;
+    background:var(--ink);
+    border-bottom:1px solid var(--ink-2);
+    color:var(--on-ink);
+  }
+  .titlebar .mark{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.08em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .titlebar .mark b{color:#fff; font-weight:700;}
+  .status-dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 3px rgba(217,114,57,.25);
+    flex:none;
+  }
+  .titlebar nav{display:flex; gap:22px;}
+  .titlebar nav a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--on-ink-soft);
+    text-decoration:none;
+    padding:4px 2px;
+    border-bottom:1px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  .titlebar nav a:hover{color:#fff; border-color:var(--signal);}
+  @media (max-width:720px){ .titlebar nav{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:var(--ink);
+    color:var(--on-ink);
+    padding:96px 28px 84px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(78,147,166,.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,147,166,.16) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 70% 60% at 30% 20%, black 40%, transparent 85%);
+  }
+  .hero-inner{position:relative; max-width:960px; margin:0 auto;}
+  .hero .eyebrow{color:var(--on-ink-soft); margin-bottom:18px; display:block;}
+  .hero h1{
+    font-size:clamp(34px, 6vw, 60px);
+    font-weight:800;
+    line-height:1.06;
+    max-width:15ch;
+  }
+  .hero h1 span{color:var(--signal);}
+  .hero p.lede{
+    max-width:52ch;
+    font-size:18px;
+    color:var(--on-ink);
+    margin-top:22px;
+  }
+  .hero .facts{
+    display:flex; flex-wrap:wrap; gap:10px 28px;
+    margin-top:30px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--on-ink-soft);
+  }
+  .hero .facts b{color:#fff; font-weight:600;}
+  .hero .ctas{display:flex; gap:14px; flex-wrap:wrap; margin-top:34px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    border-radius:2px;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-solid{background:var(--signal); color:#1a0f07; font-weight:600;}
+  .btn-solid:hover{background:#e8874f;}
+  .btn-line{border:1px solid rgba(220,231,236,.35); color:var(--on-ink);}
+  .btn-line:hover{border-color:#fff;}
+
+  /* ---------- section shell ---------- */
+  section{padding:76px 28px;}
+  .wrap{max-width:960px; margin:0 auto;}
+  .sheet-id{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:40px;
+  }
+  .sheet-id .code{
+    font-family:var(--mono); font-size:12px; letter-spacing:.1em;
+    color:var(--signal); border:1px solid currentColor; padding:3px 8px; border-radius:2px;
+  }
+  .sheet-id h2{font-size:26px; font-weight:700;}
+  .on-ink .sheet-id h2, .on-ink .sheet-id{color:var(--on-ink);}
+
+  section.on-ink{background:var(--ink); color:var(--on-ink);}
+  section.on-paper{background:var(--paper);}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr .9fr; gap:48px; align-items:start;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{max-width:62ch; color:var(--text-soft); font-size:16px;}
+  .about-grid p + p{margin-top:16px;}
+  .rights-card{
+    background:var(--paper-card);
+    border:1px solid rgba(15,42,67,.14);
+    border-radius:3px;
+    padding:22px 24px;
+    position:relative;
+  }
+  .rights-card::before{
+    content:""; position:absolute; top:8px; left:8px; width:10px; height:10px;
+    border-top:2px solid var(--line); border-left:2px solid var(--line);
+  }
+  .rights-card::after{
+    content:""; position:absolute; bottom:8px; right:8px; width:10px; height:10px;
+    border-bottom:2px solid var(--line); border-right:2px solid var(--line);
+  }
+  .rights-card .eyebrow{color:var(--line); margin-bottom:10px; display:block;}
+  .rights-card dl{margin:0; font-size:14px;}
+  .rights-card dt{font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--text-soft); text-transform:uppercase; margin-top:14px;}
+  .rights-card dt:first-child{margin-top:0;}
+  .rights-card dd{margin:3px 0 0; font-weight:600;}
+
+  /* ---------- experience ---------- */
+  .timeline{display:flex; flex-direction:column; gap:0;}
+  .role{
+    display:grid; grid-template-columns:170px 1fr; gap:24px;
+    padding:26px 0;
+    border-top:1px solid rgba(220,231,236,.16);
+  }
+  .role:last-child{border-bottom:1px solid rgba(220,231,236,.16);}
+  @media (max-width:640px){ .role{grid-template-columns:1fr; gap:6px;} }
+  .role .when{font-family:var(--mono); font-size:12.5px; color:var(--on-ink-soft); line-height:1.5;}
+  .role .when b{display:block; color:#fff; font-size:13px; margin-bottom:2px;}
+  .role h3{font-size:18px; color:#fff; font-weight:700;}
+  .role .org{font-family:var(--mono); font-size:12.5px; color:var(--signal); margin-top:2px; display:block;}
+  .role ul{margin:12px 0 0; padding-left:18px; color:var(--on-ink); font-size:14.5px;}
+  .role li + li{margin-top:6px;}
+
+  /* ---------- projects ---------- */
+  .projects{display:grid; grid-template-columns:1fr; gap:22px;}
+  .card{
+    background:var(--paper-card);
+    border:1px solid rgba(15,42,67,.14);
+    border-radius:3px;
+    padding:28px 30px;
+    position:relative;
+  }
+  .card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .card h3{font-size:20px;}
+  .card .role-tag{font-family:var(--mono); font-size:12px; color:var(--text-soft); margin-top:4px; display:block;}
+  .card .link{
+    font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+    color:var(--line); text-decoration:none; white-space:nowrap;
+    border-bottom:1px solid transparent;
+  }
+  .card .link:hover{border-color:var(--line);}
+  .card ul{margin:16px 0 0; padding-left:18px; color:var(--text-soft); font-size:14.5px;}
+  .card li + li{margin-top:7px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .tag{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.03em;
+    background:rgba(15,42,67,.06); color:var(--ink);
+    padding:4px 9px; border-radius:2px;
+    border:1px solid rgba(15,42,67,.12);
+  }
+
+  /* ---------- capabilities ---------- */
+  .cap-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px;}
+  @media (max-width:640px){ .cap-grid{grid-template-columns:1fr;} }
+  .cap-group .eyebrow{color:var(--signal); display:block; margin-bottom:12px;}
+  .cap-group .tags{margin-top:0;}
+  .cap-group .tag{background:var(--paper-card);}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid; grid-template-columns:1fr; gap:0;}
+  .edu-row{
+    display:grid; grid-template-columns:170px 1fr; gap:24px;
+    padding:20px 0; border-top:1px solid rgba(15,42,67,.12);
+  }
+  .edu-row:last-child{border-bottom:1px solid rgba(15,42,67,.12);}
+  @media (max-width:640px){ .edu-row{grid-template-columns:1fr; gap:4px;} }
+  .edu-row .when{font-family:var(--mono); font-size:12.5px; color:var(--text-soft);}
+  .edu-row h3{font-size:16px;}
+  .edu-row .where{font-family:var(--mono); font-size:12.5px; color:var(--line); display:block; margin-top:2px;}
+  .edu-row p{margin:8px 0 0; color:var(--text-soft); font-size:14px; max-width:56ch;}
+
+  /* ---------- contact / footer ---------- */
+  .contact-wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; align-items:flex-end;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:15px;}
+  .contact-links a{text-decoration:none; color:#fff; border-bottom:1px solid rgba(220,231,236,.3);}
+  .contact-links a:hover{border-color:var(--signal);}
+  footer{
+    background:var(--ink); color:var(--on-ink-soft);
+    padding:20px 28px; font-family:var(--mono); font-size:11.5px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    border-top:1px solid var(--ink-2);
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1; transform:none;}
+</style>
 </head>
-
 <body>
 
-  <!-- ***** Header ***** -->
+<header class="titlebar">
+  <span class="mark"><span class="status-dot" aria-hidden="true"></span><b>RUI MIN</b> — SHEET SET / PROFILE / REV 2026.07</span>
+  <nav aria-label="Section navigation">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <header class="header" role="banner" id="top">
-    <div class="row">
-      <nav class="nav" role="navigation">
-        <ul class="nav__items">
-          <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
-          <li class="nav__item"><a href="#clients" class="nav__link">Clients</a></li>
-          <li class="nav__item">
-            <a href="#about" class="nav__link">About</a>
-          </li>
-          <li class="nav__item">
-            <a href="#contact" class="nav__link">Contact</a>
-          </li>
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Software Engineer — Auckland, New Zealand</span>
+    <h1>Eight years keeping telecom networks running.<br>Now I build the <span>AI products</span> on top of them.</h1>
+    <p class="lede">Ex-Ericsson &amp; Huawei systems engineer, retrained full-stack. I design, build and ship production software end to end — from 5G core protocol stacks to an AI SaaS with real paying users.</p>
+    <div class="facts">
+      <span><b>Full NZ work rights</b> — 3-year open work visa, no sponsorship</span>
+      <span><b>MSE candidate</b> — Yoobee College, Auckland</span>
+      <span><b>Shipping</b> — 2 live products</span>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-solid" href="https://resumejdmatcher.com" target="_blank" rel="noopener">View JDMatcher ↗</a>
+      <a class="btn btn-line" href="mailto:minrui19920419@gmail.com">Email me</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/rui-min-08621a16a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="on-paper" id="about">
+  <div class="wrap">
+    <div class="sheet-id"><span class="code">A-01</span><h2>Profile</h2></div>
+    <div class="about-grid reveal">
+      <div>
+        <p>I spent the first eight years of my career on the infrastructure most people never think about: 5G core network features at Ericsson, Layer-2 routing protocols at Huawei. High-availability systems, C and C++, zero tolerance for a dropped packet — and for three years, I ran the Scrum ceremonies for the team building it.</p>
+        <p>I moved to New Zealand to study and to build differently. I'm finishing a Master of Software Engineering at Yoobee College while shipping two real products — JDMatcher, an AI resume-tailoring SaaS I designed and launched solo, and GoSplit, a ride-sharing platform live in the NZ market where I own the payments and order-lifecycle logic.</p>
+        <p>What carried over from telecom: I still think in state machines, still write the test before I trust the code, and I still assume production will find the edge case I didn't. What's new: I now run agentic AI coding workflows day to day — directing, reviewing and verifying AI-written code the way I once reviewed a teammate's diff.</p>
+      </div>
+      <div class="rights-card">
+        <span class="eyebrow">At a glance</span>
+        <dl>
+          <dt>Location</dt><dd>Auckland, New Zealand</dd>
+          <dt>Work rights</dt><dd>3-year open work visa — full-time, no sponsorship needed</dd>
+          <dt>Study</dt><dd>Master of Software Engineering, Yoobee College (2025–2026)</dd>
+          <dt>Looking for</dt><dd>Software Engineer / Full-Stack / AI Application roles</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-ink" id="experience">
+  <div class="wrap">
+    <div class="sheet-id"><span class="code">A-02</span><h2>Experience</h2></div>
+    <div class="timeline reveal">
+
+      <div class="role">
+        <div class="when"><b>2021 — 2024</b>3 yrs 7 mos<br>Shanghai, China</div>
+        <div>
+          <h3>Software Engineer &amp; Scrum Master</h3>
+          <span class="org">Ericsson</span>
+          <ul>
+            <li>Built 5G core network (SMF) features in C++ on high-availability systems — 7 features delivered on time, zero post-release trouble reports</li>
+            <li>Led the IPv6-based PRA feature for a tier-1 US carrier's 5G NR rollout: CLI &amp; data-structure design, filtering efficiency, EBM reporting — 8 sprint cycles, on-time delivery, quarterly Spot Award</li>
+            <li>Ran sprint planning and risk management as the team's Scrum Master; drove TDD adoption and full requirement test coverage</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="when"><b>2018 — 2021</b>3 yrs 3 mos<br>Nanjing, China</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <span class="org">Huawei</span>
+          <ul>
+            <li>Developed Layer-2 protocol encapsulation on carrier-grade routers in C — MPLS ingress/egress/forwarding, committed access rate, table add/delete/search</li>
+            <li>Built fuzz-testing and module test suites; owned defect resolution and merges to main repositories</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="when"><b>2017 — 2018</b>Electrical<br>Sydney, Australia</div>
+        <div>
+          <h3>Electrical Engineer</h3>
+          <span class="org">WaterGroup, then Eltek</span>
+          <ul>
+            <li>Delivered water and gas monitoring solutions; managed a council infrastructure project end to end — site visits, customer training, device troubleshooting</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="on-paper" id="projects">
+  <div class="wrap">
+    <div class="sheet-id"><span class="code">A-03</span><h2>Projects</h2></div>
+    <div class="projects reveal">
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>JDMatcher</h3>
+            <span class="role-tag">Founder &amp; Full-Stack Engineer — Jan 2025 – present</span>
+          </div>
+          <a class="link" href="https://resumejdmatcher.com" target="_blank" rel="noopener">resumejdmatcher.com ↗</a>
+        </div>
+        <p style="margin:14px 0 0; color:var(--text-soft); font-size:14.5px;">A live AI SaaS that parses a résumé, scores it against a job ad, and rewrites it to match — built and launched solo.</p>
+        <ul>
+          <li>LLM pipelines for résumé parsing, JD match scoring and AI-tailored rewriting, with structured outputs and multi-candidate suggestions</li>
+          <li>One Vercel deployment serving two products via domain-based routing; Supabase (Postgres + row-level security) for multi-tenant data</li>
+          <li>Chrome extension that reuses the main site's APIs — no duplicated business logic — for in-page job-board integration</li>
+          <li>Three-layer regression suite (unit tests, API probes, UI end-to-end) plus programmatic SEO across 150+ role pages</li>
+          <li>Built with an agentic development workflow: AI coding agents dispatched from written briefs, every change independently verified before merge</li>
         </ul>
-      </nav>
+        <div class="tags">
+          <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span>
+          <span class="tag">Stripe</span><span class="tag">LLM / Prompt Engineering</span><span class="tag">Vercel</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>GoSplit</h3>
+            <span class="role-tag">Full-Stack Engineer — 2026 – present</span>
+          </div>
+          <span class="link" style="color:var(--text-soft); cursor:default;">Live in NZ market</span>
+        </div>
+        <p style="margin:14px 0 0; color:var(--text-soft); font-size:14.5px;">A ride-sharing platform running in New Zealand. I own payments and the order lifecycle.</p>
+        <ul>
+          <li>Built Stripe multi-payment support — cards and account balance — with pre-authorisation and delayed capture for split-fare orders</li>
+          <li>Designed the ski-field round-trip order lifecycle end to end: a 13-state backend order machine plus the passenger-facing booking and payment screens</li>
+          <li>Built the platform's full-chain smoke and end-to-end test framework; fixed state-transition defects across passenger and driver flows</li>
+          <li>Frontend delivered through an AI-assisted development workflow — I drove requirements, review and test verification</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span>
+          <span class="tag">Stripe</span><span class="tag">Vue 3 / uni-app</span><span class="tag">E2E Testing</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>AI Agent Platform</h3>
+            <span class="role-tag">Personal project — 2025</span>
+          </div>
+          <a class="link" href="https://github.com/mr6923612/AIAgent" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <p style="margin:14px 0 0; color:var(--text-soft); font-size:14.5px;">A multi-agent assistant built to explore agentic AI architecture ahead of production work on JDMatcher.</p>
+        <ul>
+          <li>CrewAI-orchestrated agents backed by Gemini, with RAGFlow for knowledge retrieval over ingested documents</li>
+          <li>Session management with a three-tier lookup (memory → database → create), a singleton coordinator, and bidirectional cleanup so restarts never leave orphaned state</li>
+          <li>Containerised microservice stack — React, Flask, MySQL, Redis, Elasticsearch, MinIO — with one-command Docker Compose deploy</li>
+          <li>Pytest-based test suite with CI via GitHub Actions</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">CrewAI</span><span class="tag">RAGFlow</span>
+          <span class="tag">Docker Compose</span><span class="tag">React</span>
+        </div>
+      </article>
+
     </div>
-    <div class="header__text-box row">
-      <div class="header__text">
-        <h1 class="heading-primary">
-          <!-- Replace the following name with your name -->
-          <span>Mohammad</span>
-        </h1>
-        <!-- Put a small paragraph about yourself -->
-        <p>A AI Developer, Researcher based in Auckland, New Zealand.</p>
-        <a href="#contact" class="btn btn--pink">Get in touch</a>
-      </div>
-    </div>
-  </header>
+  </div>
+</section>
 
-  <main role="main">
-
-    <!-- ***** Work ***** -->
-
-    <section class="work" id="work">
-      <div class="row">
-        <h2>My Work</h2>
-        <div class="work__boxes">
-
-          <!-- Each div with the work__box class is a project. -->
-
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Portfolio Template</h3>
-              <p>
-                A free Open Source Portfolio for anyone to use for free.
-              </p>
-              <ul class="work__list">
-                <li>HTML</li>
-                <li>SCSS</li>
-                <li>JavaScript</li>
-                <li>Parcel</li>
-              </ul>
-
-              <div class="work__links">
-                <a href="https://nisar.surge.sh" target="_blank" class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-                <a href="https://github.com/nisarhassan12/portfolio" title="View Source Code" target="_blank">
-                  <img src="./images/github.svg" class="work__code" alt="GitHub">
-                </a>
-              </div>
-            </div>
-            <div class="work__image-box">
-              <img src="./images/project-1.png" class="work__image" alt="Project 1" />
-            </div>
-          </div>
-
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Calculator</h3>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod,
-                eius.
-              </p>
-              <ul class="work__list">
-                <li>React</li>
-                <li>Next.js</li>
-                <li>Node</li>
-                <li>MongoDB</li>
-              </ul>
-
-              <div class="work__links">
-                <a href="#" class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-                <a href="#">
-                  <img src="./images/github.svg" class="work__code" title="View Source Code" alt="GitHub">
-                </a>
-              </div>
-            </div>
-            <div class="work__image-box">
-              <img src="./images/project-2.png" class="work__image" alt="Project 1" />
-            </div>
-          </div>
-
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Notificator</h3>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod,
-                eius.
-              </p>
-              <ul class="work__list">
-                <li>React</li>
-                <li>Next.js</li>
-                <li>Node</li>
-                <li>MongoDB</li>
-              </ul>
-
-              <div class="work__links">
-                <a href="#" class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-                <a href="#">
-                  <img src="./images/github.svg" class="work__code" title="View Source Code" alt="GitHub">
-                </a>
-              </div>
-            </div>
-            <div class="work__image-box">
-              <img src="./images/project-3.png" class="work__image" alt="Project 3" />
-            </div>
-          </div>
+<section class="on-ink" id="capabilities">
+  <div class="wrap">
+    <div class="sheet-id"><span class="code">A-04</span><h2>Capabilities</h2></div>
+    <div class="cap-grid reveal">
+      <div class="cap-group">
+        <span class="eyebrow">Languages</span>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">TypeScript / JavaScript</span><span class="tag">C / C++</span>
+          <span class="tag">C# / .NET</span><span class="tag">Java</span><span class="tag">SQL</span>
         </div>
       </div>
-    </section>
-
-    <!-- ***** Clients ***** -->
-
-    <section class="client" id="clients">
-      <div class="row">
-        <h2>Clients</h2>
-        <div class="client__logos">
-          <!-- Add logos of the clients or companies you'have worked with. -->
-          <img src="./images/ronjones.png" class="client__logo" alt="Company 2" />
-          <img src="./images/goldengrid.png" class="client__logo" alt="Company 3" />
-          <img src="./images/bullseye.png" class="client__logo" alt="Company 1" />
-          <img src="./images/mighty-furnitures.png" class="client__logo" alt="Company 1" />
-          <img src="./images/fastlane.png" class="client__logo" alt="Company 3" />
-          <img src="./images/chippy.png" class="client__logo" alt="Company 1" />
+      <div class="cap-group">
+        <span class="eyebrow">AI / LLM</span>
+        <div class="tags">
+          <span class="tag">LLM application dev</span><span class="tag">Prompt engineering</span><span class="tag">Structured output</span>
+          <span class="tag">RAG</span><span class="tag">Agentic workflows</span><span class="tag">Claude Code</span>
         </div>
       </div>
-    </section>
-
-    <!-- ***** About ***** -->
-
-    <section class="about" id="about">
-      <div class="row">
-        <h2>About Me</h2>
-        <div class="about__content">
-          <div class="about__text">
-            <!-- Replace the below paragraph with info about yourself -->
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eos id
-              nostrum illo harum blanditiis, tenetur eum suscipit cupiditate
-              in vel, ex quam quidem quos mollitia labore aut sunt eius
-              ratione molestiae fuga veniam facere similique voluptate.
-            </p>
-            <!-- Provide a link to your resume -->
-            <a href="#" class="btn">My Resume</a>
-          </div>
-
-          <div class="about__photo-container">
-            <!-- Add a nice photo of yourself -->
-            <img class="about__photo" src="./images/syed-ali-hussnain.jpg" alt="" />
-          </div>
+      <div class="cap-group">
+        <span class="eyebrow">Web &amp; Backend</span>
+        <div class="tags">
+          <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Vue 3 / uni-app</span>
+          <span class="tag">Node.js</span><span class="tag">Spring Boot</span><span class="tag">Flask</span>
+          <span class="tag">PostgreSQL / Supabase</span><span class="tag">MySQL</span>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- ***** Contact ***** -->
-
-  <section class="contact" id="contact">
-    <div class="row">
-      <h2>Get in Touch</h2>
-      <div class="contact__info">
-        <p>
-          Are you looking for a fast-performing and user-friendly website to
-          represent your product or business? or looking for any kind of
-          consultation? or want to ask questions? or have some advice for me
-          or just want to say "Hi 👋" in any case feel free to Let me know. I
-          will do my best to respond back. 😊 The quickest way to reach out to
-          me is via an email.
-        </p>
-        <!-- Replace the email with yours -->
-        <a href="mailto:you@example.com" class="btn">you@example.com</a>
+      <div class="cap-group">
+        <span class="eyebrow">Cloud &amp; Practice</span>
+        <div class="tags">
+          <span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          <span class="tag">CI/CD</span><span class="tag">Stripe</span><span class="tag">Agile / Scrum</span><span class="tag">TDD</span>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ***** Footer ***** -->
-
-  <footer role="contentinfo" class="footer">
-    <div class="row">
-      <!-- Update the links to point to your accounts -->
-      <ul class="footer__social-links">
-        <li class="footer__social-link-item">
-          <a href="https://twitter.com/nisarhassan12/" title="Link to Twitter Profile">
-            <img src="./images/twitter.svg" class="footer__social-image" alt="Twitter">
-          </a>
-        </li>
-        <li class="footer__social-link-item">
-          <a href="https://github.com/nisarhassan12/" title="Link to Github Profile">
-            <img src="./images/github.svg" class="footer__social-image" alt="Github">
-          </a>
-        </li>
-        <li class="footer__social-link-item">
-          <a href="https://codepen.io/nisar_hassan" title="Link to Codepen Profile">
-            <img src="./images/codepen.svg" class="footer__social-image" alt="Codepen">
-          </a>
-        </li>
-        <li class="footer__social-link-item">
-          <a href=https://www.linkedin.com/in/nisar-hassan-naqvi-413466199/">
-            <img src="./images/linkedin.svg" title="Link to Linkedin Profile" class="footer__social-image" alt="Linkedin">
-          </a>
-        </li>
-      </ul>
-
-      <!-- If you give me some credit by keeping the below paragraph, will be huge for me 😊 Thanks. -->
-      <p>
-        &copy; 2020 - Template designed & developed by <a href="https://nisar.dev" class="link">Nisar</a>.
-      </p>
-      <div class="footer__github-buttons">
-        <iframe
-          src="https://ghbtns.com/github-btn.html?user=nisarhassan12&repo=portfolio-template&type=watch&count=true"
-          frameborder="0" scrolling="0" width="170" height="20" title="Watch Portfolio Template on GitHub">
-        </iframe>
+<section class="on-paper" id="education">
+  <div class="wrap">
+    <div class="sheet-id"><span class="code">A-05</span><h2>Education</h2></div>
+    <div class="edu-grid reveal">
+      <div class="edu-row">
+        <div class="when">2025 – 2026<br>in progress</div>
+        <div>
+          <h3>Master of Software Engineering</h3>
+          <span class="where">Yoobee College of Creative Innovation, Auckland</span>
+          <p>Capstone project: JDMatcher — a production AI résumé-tailoring SaaS, live at resumejdmatcher.com.</p>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="when">2014 – 2017</div>
+        <div>
+          <h3>Master of Electrical Engineering</h3>
+          <span class="where">University of New South Wales, Australia</span>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="when">2010 – 2014</div>
+        <div>
+          <h3>Bachelor of Electronic Engineering</h3>
+          <span class="where">Qingdao University of Science and Technology</span>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <a href="#top" class="back-to-top" title="Back to Top">
-    <img src="./images/arrow-up.svg" alt="Back to Top" class="back-to-top__image"/>
-  </a>
-  <script src="./index.js"></script>
+<section class="on-ink" id="contact">
+  <div class="wrap">
+    <div class="sheet-id"><span class="code">A-06</span><h2>Contact</h2></div>
+    <div class="contact-wrap reveal">
+      <p style="max-width:40ch; color:var(--on-ink); font-size:16px;">Open to Software Engineer, Full-Stack and AI Application roles in Auckland. If you're hiring, or just want to talk shop about agentic AI workflows — reach out.</p>
+      <div class="contact-links">
+        <a href="mailto:minrui19920419@gmail.com">minrui19920419@gmail.com</a>
+        <a href="https://www.linkedin.com/in/rui-min-08621a16a/" target="_blank" rel="noopener">linkedin.com/in/rui-min-08621a16a</a>
+        <a href="https://github.com/mr6923612" target="_blank" rel="noopener">github.com/mr6923612</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>SHEET SET / RUI MIN / REV 2026.07</span>
+  <span>Auckland, New Zealand</span>
+</footer>
+
+<script>
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
 </body>
-
 </html>
